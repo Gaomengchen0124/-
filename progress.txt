@@ -1,0 +1,15 @@
+项目进度追踪
+
+[完成] 2026-05-28 - 项目初始化，框架目录结构搭建
+[已审查] 2026-05-28 - 计划11: 基础密码工具 SM3.py — 流程完整，5个问题待修复（详见 feature_list.json id:12）
+[完成] 2026-06-02 - 同态加密模块 PKE_Setup() 实现 — 对应 PDF FH-HDEM.Setup(1^λ): p0/d0/d_i' 生成, CRT条件验证, 各参与方密钥初始化
+[完成] 2026-06-02 - 同态加密模块 PKE_KeyGen() 实现 — 对应 PDF FH-HDEM.KeyGen(PPAR): 三个λ位安全素数(p/q/s), Ti=3λ, Ni=2λ
+[完成] 2026-06-02 - 同态加密模块 enc() 重写 — 对应 PDF FH-HDEM.Enc: CRT编码加密公式, 输出(cs, C_Ni, C_ri)
+[完成] 2026-06-02 - 清理 MUSOC 参考代码残留 — 删除 hash0/hash1/f/f_/MUSOC别名/MD5/pp2/pk_f_ser 等
+[完成] 2026-06-02 - homomorphic_analysis.md 错误生成文件已删除
+[待实施] FH-HDEM.ProbGen — 函数系数/指数的概率编码
+[待实施] FH-HDEM.SecShare — 系数加密与秘密共享
+[待实施] FH-HDEM.Eval — 边缘节点同态求值
+[待实施] FH-HDEM.Dec — 接收方解密
+[待实施] PKE/TPKE 具体方案选定与实现
+[待实施] 剩余模块: 配置/工厂/模型/认证/用户管理/项目管理/计算/CTR-SS/评估/主入口

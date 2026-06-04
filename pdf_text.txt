@@ -1,0 +1,270 @@
+=== Page 1 ===
+؟Ⴈٚ޼σ
+=== Page 2 ===
+؟Ⴈٚ޼σ
+ଢ੣
+ᇏ໓ᅋေ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . I
+ֻ၂ᅣభ࿽ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+II
+=== Page 3 ===
+؟Ⴈٚ޼σ
+؟Ⴈٚ޼σ
+FH-HDEM.Setup( 1λ)→(pvk′
+i(i′= 1,2, . . . , n′), pvk R, pvk ser, di′, PPAR ) :ൻೆν
+ಆҕඔ 1λđ಩࿊၂۱ CPAνಆ܄֥ᄂࡆૡෘم PKEၛࠣ၂۱૊ཋ܄֥ᄂࡆૡෘم
+TPKEđᄎྛ PKE. Setup (1λ)ބPKE. KeyGen (1λ)đູшჸׄࢫ EN i′ളӮ၂܄ؓ඲ᄂ
+(pbki′, pvk i′)a၂܄֥܋܄۱ᄂ pbkTPKEၛࠣ၂۱඲ᄂ֥ෞோ pvki′,TPKEĠູ൱ಃࢤ൬ٚ
+RECളӮ܄඲ᄂ (pbkR, pvk R)ၛູࠣᄉڛༀఖളӮ܄඲ᄂ (pbk ser, pvk ser)b
+ࢤሢෛࠏ࿊ᄴ၂۱෍ඔ p0౏|p0|=λđѩഡᇂཨ༏ॢࡗ Zp0đקၬ૊ཋᆴູ tb
+ݦඔႚႵᆀളӮ؟ჭ؟ཛൔݦඔ
+F(x1, x2, . . . , x n) =K∑
+j=1(
+ajn∏
+i=1xαi,j
+i)
+,
+౏਷ݦඔ F؇֥ඔູ degFđૄ۱Ӱࠒཛ Item j؇֥ඔູ degjb
+࠿࿃࿊ᄴ၂۱ն෍ඔ d0౏|d0|= 3tλބn′۱ն෍ඔ di′(i′= 1,2, . . . , n′)đ౏ di′ડ
+ቀ
+d0< d 1< d 2<· · ·< d n′,t∏
+i′=1di′> d 0t−1∏
+i′=1dn′−i′+1.
+ࢤሢࡼ( d0, di′)ܼѬ۳෮Ⴕшჸׄࢫ EN i′bൻԛ܄षҕඔ
+PPAR = (g, p 0,{pbki′}, pbk R, pbk ser).
+FH-HDEM.KeyGen (PPAR) →(pvki, pbk i):Ⴈ޼ SEN i࿊ᄴ೘۱఼෍ඔ pi= 2p′
+i+ 1a
+qi= 2q′
+i+ 1ބsi= 2s′
+i+ 1đ౏ડቀ |pi|=|qi|=|si|=λčఃᇏ p′
+iaq′
+iބs′
+i္൞նཬູ λ
+֥ෛࠏ෍ඔĎ b
+ࢤሢ SEN i࠹ෘğ
+Ni=piqi, T i=piqisi,ၛࠣ p−1
+i, q−1
+i:
+p−1
+ipi≡1 (modqi), q−1
+iqi≡1 (modpi).
+Ⴈ޼ SEN i֥ਢൈ܄ᄂބਢൈ඲ᄂٳљູğ
+pbki=Ti, pvk i= (pi, qi, si, Ni).
+FH-HDEM.ProbGen (PPAR, pvki′(i′= 1,2, . . . , n′), aj(j= 1, . . . , K ), αi,j(i= 1, . . . , n ),
+di′)→(CSER, d∗):਷gսі ZT֥ളӮჭđݦඔႚႵᆀ൮༵൐ႨᇏݓഺჅק৘ളӮ F۲Ӱ
+1
+=== Page 4 ===
+؟Ⴈٚ޼σ
+ࠒཛᇏ۲эჭ֥ૢᆷඔ αi,j֥૝ૡෞோğ
+gi,j=gαi,j;
+βi,j=αi,j+Ai,jn0;
+βi,j,i′=βi,jmoddi′;
+౏0≤βi,j<∏t
+i′=1ni′bࢤሢݦඔႚႵᆀؿෂ βi,j,i′ֻ۳ i′۱шჸׄࢫ ENi′đؿෂ gi,j۳
+ᄉڛༀఖ SERb໡ૌקࡌ ϕ൞Ⴎ t۱༐ຬ࠹ෘຓЇ࠹ෘݦඔ֥ݔࢲшჸކ֥ࠢׄࢫb
+ᄝ൬֞ βi,j,i′ުđ਷ Nϕ=∏
+i′∈ϕni′bϕᇏ֥ t۱шჸׄࢫ൐Ⴈ༯ඍᇏ֥၂ᇕె૳֥
+ٚൔᄝдՎ҂ᆩ֥ٚؓ֡ ni′֥ᆴ֥౦ঃ༯đ֤ࠆ Nϕ֥ᆴğ ϕᇏૄ۱шჸׄࢫ ENi′ෛ
+ࠏ࿊ᄴ Bi′ѩ࠹ෘğ
+yi′=ni′+Bi′d0;
+ఃᇏ yi′<⌊∏t
+i′=1di′
+n′⌋
+b
+ࢤሢ ENi′൐ႨᇏݓഺჅק৘ູ ϕᇏ֥ૄׄࢫ۱ ENk(k∈ϕ)ളӮ yi′֥૝ૡෞோğ
+yi′,k=yi′moddk;
+Ci′,k=PKE.Enc pbkk(yi′,k);
+ѩؿෂ Ci′,kؓ۳ႋׄࢫ֥ ENkbׄࢫ ENk൬ކࠢ֞ ϕᇏ෮Ⴕః෰ؿׄࢫෂ֥ૡ໓ Ci′,k
+ުđ࠹ෘğ
+yi′,k=PKE.Dec pvkk(Ci′,k);
+yk=(∏
+i′∈ϕyi′,k)
+moddk;
+y′
+k=ykDϕ,kD−1
+ϕ,k modDϕ;
+ఃᇏ Dϕ=∏
+k∈ϕdkđDϕ,k=Dϕ
+dkđ౏ડቀ
+Dϕ,kD−1
+ϕ,k≡1moddk
+ࢤሢׄࢫ ENkࡼy′
+kܼѬކࠢ۳ ϕᇏ֥ః෰ׄࢫb൬֞෮Ⴕః෰ؿׄࢫෂ֥ y′
+kުđ
+φᇏૄކׄࢫ۱ѩ૝ૡෞோѩӮ֤֞ۿ Nφ֥ᆴğ
+y=(∑
+k∈φy′
+k)
+modDφ;
+2
+=== Page 5 ===
+؟Ⴈٚ޼σ
+Nφ=ymodd0.
+φᇏૄࢤׄࢫ۱ሢ࠹ෘğ
+β′
+(i,j,i′′)=β(i,j,i′)Nφ,i′N−1
+φ,i′modNφ;
+g(i,j,i′)=gβ′
+(i,j,i′);
+gφ=gNφ;
+ఃᇏ Nφ,i′=Nφ
+ni′đ౏Ⴕğ
+Nφ,i′N−1
+φ,i′≡1modni′.
+ቋުđшჸׄࢫ ENi′ؿෂ
+CENi′,SER= (gi,j,i′, gφ)
+۳ᄉڛༀఖ SERbSER൬ު֞οᅶᇏݓഺჅק৘ᇗܒ૝ૡğ
+G(i,j)=∏
+i′∈φg(i,j,i′)modT;
+ႮႿՎԩ૝ૡ֥ᇗܒ൞ᄝᆷඔഈࣉྛ֥đၹՎ໭مᆰࢤ౼ଆটཨಀᇗܒ૝ૡൈ֥ၮ
+ԛbၹՎ SER൐ႨႨ޼ SENؿෂ֥ g(i,j)ቔູ࣯ᆞఖটؓ G(i,j)ቓ࣯ᆞğ
+G(i,j)g−d
+φ?≡g(i,j)modT
+ఃᇏ 0≤d < tbቋު਷൐ഈඍ๝ჅൔӮ৫֥ dູ࣯ᆞҕඔ d∗đSERЌթ d∗đᄝު࿃ෘ
+مᇏ࠿࿃൐Ⴈb
+FH-HDEM.Enc (PPAR, pbk i, pvk i, mi(i= 1, . . . , n ), pbk R)→(C′
+ENi′, CREC):ഡႨ޼
+SEN i֥ཨ༏൞ miđႨ޼ SEN iෛࠏ࿊ᄴ ki, p(0,i)∈R{0,1}2λ;ri, r′
+i∈R{0,1}λ(i=
+1, . . . , n )đಖ࠹ުෘğ
+m(i,q)=mi+kip(0,i)modqi;
+m(i,p)=mi+kip(0,i)modpi;
+Ci=ri(
+p−1
+ipim(i,q)+q−1
+iqim(i,p))
++r′
+iNimodTi;
+C(Ni)=PKE.Enc pbkser(Ni);
+C(i′,ri)=TPKE.Enc pbkTPKE (ri);
+3
+=== Page 6 ===
+؟Ⴈٚ޼σ
+ಖު SEN iࡼ(Ci, C(i′,ri))ؿෂֻ۳ i′۱шჸׄࢫ EN i′đѩࡼ( C(Ni))ؿෂ۳ᄉڛༀఖ
+SERb
+FH-HDEM.SecShare (·)→(·):ݦඔႚႵᆀࡆૡૄ۱Ӱࠒཛ֥༢ඔđѩ૝ૡٳཚᆷ
+ඔა؇ඔҵb൮༵đ࿊ᄴ kj, pj∈ {0,1}2λĠqj, pj, rj∈ {0,1}λbࢤሢ࠹ෘ Nj=pjqjđѩ
+ࡆૡ ajğ
+a(j,q)=aj+kjpjmodqj;
+a(j,p)=aj+kjpjmodpj;
+C(aj)=rj(
+p−1
+jpja(j,q)+q−1
+jqja(j,p))
++r′
+jNjmodTj;
+ࢤሢ࿊౼ਆቆ෍ඔ Aj, Bj∈ {0,1}λđ૝ૡٳཚᆷඔၛ؇ࠣඔҵğ
+α′
+(i,j)=α(i,j)+B(i,j)d0;
+α(i,j,i′)=α′
+(i,j)modd(i′);
+deg′
+j=degF−degj;
+deg′′
+j=deg′
+j+Ajd0;
+deg(j,i′)=deg′′
+jmodd(i′);
+ቋުđࡆૡླФ๤၂֥ rjބNjđၛࠣᆷඔ؇ބඔҵ֥ෞோğ
+C(i′,rj)=TPKE.Enc pbk(i′)(rj);
+C(Nj)=PKE.Enc pbkser(Nj);
+C(i,j,i′)=PKE.Enc pbk(i′)(α(i,j,i′));
+C(j,i′)=PKE.Enc pbk(i′)(deg(j,i′));
+ቋࡼު {C(aj)},{C(Nj)}ؿෂ۳ᄉڛༀఖđࡼ {C(j,i′)},{C(i,j,i′)},{C(i′,rj)}ؿෂ۳шჸׄࢫ
+EN (i′)b
+FH-HDEM.Eval() →(·)ğ൮༵ކࠢ φᇏ۲֥шჸࣉׄࢫྛࢳૡğ
+ri=TPKE.Dec pvk(i′)(Ci′,ri);
+rj=TPKE.Dec pvk(i′)(Ci′,rj);
+α(i,j,i′)=PKE.Dec pvk(i′)(Ci,j,i′);
+4
+=== Page 7 ===
+؟Ⴈٚ޼σ
+deg(j,i′)=PKE.Dec pbk(i′)(Cj,i′);
+ࢤ༯টđ൐Ⴈ JRSSٚσഅၰ๤၂֥ rğφᇏૄׄࢫ۱ EN i′࿊ᄴ၂۱૝ૡ t(i′)ބ၂۱ඔ
+D(i′)∈ {0,1}λđѩ਷ğ
+r=∑
+i′∈φt(i′).
+ಖ࠹ުෘğ
+t′
+(i′)=t(i′)+D(i′)d0;
+t(i′,k)=t′
+(i′)moddk(where k∈φ).
+C(i′,k)=PKE.Enc pbkk(ti′,k).
+ࡼC(i′,k)ؿෂؓ۳ႋׄࢫ֥ EN kުđׄࢫ k൬֞ φᇏః෰ t−1ؿׄࢫ۱ෂ֥ෞோ
+ުđ࠹ෘğ
+t(i′,k)=PKE.Dec pvkk(Ci′,k),
+tk=∑
+i′∈φt(i′,k)moddk,
+t′
+k=tkDφ,kD−1
+φ,k modDφ.
+C′
+(i′,k)=PKE.Enc pbkk(t′
+k).
+ಖࡼު C′
+(i′,k)ؿෂؓ۳ႋ֥шჸׄࢫ i′đׄࢫ i′൬֞ φᇏః෰ t−1ؿׄࢫ۱ෂ֥
+ૡ໓ުđ࠹ෘğ
+t′
+k=PKE.Dec pvkk(C′
+i′,k),
+t=∑
+k∈φt′
+kmodDφ,
+r=tmodd0.
+ಖࠧުॖ๤၂ rğ
+C′
+i=Cir−1
+ir,
+C′
+(aj)=C′
+(aj)r−1
+jr.
+ࢤ༯টđ φᇏૄׄࢫ۱ປӮݦඔ֥ᆷඔᄎෘđѩҀఊૄ၂Ӱࠒཛ֥ r֥Ցඔğ
+α′
+(i,j,i′)=α(i,j,i′)Dφ,i′D−1
+φ,i′modDφ;
+deg′
+(j,i′)=deg(j,i′)α(i,j,i′)Dφ,i′D−1
+φ,i′modDφ;
+R(i,j,i′)=rdeg′
+(j,i′)C′α′
+(i,j,i ′)
+i ;
+5
+=== Page 8 ===
+؟Ⴈٚ޼σ
+ࢤሢđ φᇏૄࡼׄࢫ۱҆࠹ٳෘݔࢲ R(i,j,i′)ؿෂ۳ φᇏ֥ leading node đleading node ࣉ
+࠹طෘğ
+R(i,j)=∏
+i′∈φR(i,j,i′)modT;
+R(i,j)=R(i,j)rd∗Cd∗
+i;
+ቋުđ leading node ࡼ{R(i,j)}, Crؿෂ۳ᄉڛༀఖb
+ᄉڛༀఖࢤ൬ުđ൮༵ࢳૡğ
+Ni=PKE.Dec pvkser(C(Ni));
+aj=KE.Dec pvkser(C(aj));
+࿊౼၂ቆ෍ඔ p, q, sđ౏ N=pqđT=pqsbᄜ࿊ਆ۱ඔ p0, kđѩࡼ p0܄षb࠹ෘğ
+R′
+(i,j)= (R(i,j)modNi)modP(0,i);
+R′′
+(i,j)=R′
+(i,j)+kp0;
+R(i,j,q)=R′′
+(i,j)modq;
+R(i,j,p)=R′′
+(i,j)modp;
+R′′′
+(i,j)= (p−1pR(i,j,q)+q−1qR(i,j,p))modT;
+CF=k∑
+j=1aj(n∏
+i=1R′′′
+(i,j))
+;
+CN=PKE.Enc pbkRec(N);
+ቋުđᄉڛༀఖࡼ( CF, CN, Cr)ؿෂࢤ۳൬ٚ RECb
+FH-HDEM.Dec (PPAR, C F, CN, Cr)→F(m1, m2, . . . , m n):൱ಃࢤ֥൬ٚ REC൮
+༵൐Ⴈሱ֥࠭඲ᄂࢳૡğ
+N=PKE.Dec pvkREC(CN);
+r=PKE.Dec pvkREC(Cr);
+ቋࢳުૡԛݦඔ F࠹֥ෘݔࢲğ
+F(m1, m2, . . . , m n) =r−degF(CFmodN)modp0.
+6

@@ -1,0 +1,121 @@
+{
+  "project": "yuandaima",
+  "version": "0.2.0",
+  "last_updated": "2026-06-02",
+  "description": "多用户加密方案 - 保护多元高次多项式函数",
+  "features": [
+    {
+      "id": 1,
+      "name": "项目框架搭建",
+      "description": "flaskProject/ + desk/ + vue/ 三层目录结构",
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "name": "配置模块",
+      "file": "flaskProject/config.py",
+      "description": "数据库连接、密钥、Token配置",
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "name": "Flask工厂函数",
+      "file": "flaskProject/app/__init__.py",
+      "description": "create_app() 应用工厂",
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "name": "数据模型",
+      "file": "flaskProject/app/models.py",
+      "description": "User/Project/DataRecord/Result 表",
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "name": "认证模块",
+      "file": "flaskProject/app/api/auth.py",
+      "description": "注册/登录/改密/Token鉴权",
+      "status": "pending"
+    },
+    {
+      "id": 6,
+      "name": "用户管理",
+      "file": "flaskProject/app/api/user.py",
+      "description": "管理员对用户的CRUD",
+      "status": "pending"
+    },
+    {
+      "id": 7,
+      "name": "项目管理",
+      "file": "flaskProject/app/api/project.py",
+      "description": "项目CRUD，含多项式定义",
+      "status": "pending"
+    },
+    {
+      "id": 8,
+      "name": "计算模块",
+      "file": "flaskProject/app/api/compute.py",
+      "description": "加密数据上传/评估/结果查询",
+      "status": "pending"
+    },
+    {
+      "id": 9,
+      "name": "同态加密 — FH-HDEM 方案核心",
+      "file": "flaskProject/app/crypto/homomorphic.py",
+      "description": "基于CRT的多用户同态加密方案: Setup, KeyGen, Enc",
+      "status": "in_progress",
+      "completed": [
+        "PKE_Setup() — FH-HDEM.Setup(1^λ): 系统参数初始化(p0,d0,d_i'), 各参与方密钥生成",
+        "PKE_KeyGen() — FH-HDEM.KeyGen(PPAR): 安全素数生成(p=2p'+1), 用户公私钥(pbk_i=T_i, pvk_i=(p,q,s,N))",
+        "enc() — FH-HDEM.Enc: CRT编码加密, 返回(cs, C_Ni, C_ri)",
+        "_generate_safe_prime(): 安全素数生成辅助方法",
+        "fast_exp_mod(): 快速模幂工具方法",
+        "MUSOC参考代码残留已清理: hash0/hash1/f/f_/MD5/pp2/pk_f_ser等全部删除"
+      ],
+      "pending": [
+        "ProbGen — 函数系数与指数的概率生成/编码",
+        "SecShare — 系数加密与秘密共享",
+        "Eval — 边缘节点同态求值",
+        "Dec — 接收方解密",
+        "PKE/TPKE具体方案选定与实现(当前占位)",
+        "SM3.py问题修复后在本模块中的应用"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "CTR-SS加密",
+      "file": "flaskProject/app/crypto/ctr_ss.py",
+      "description": "幂指数的CTR-SS加密",
+      "status": "pending"
+    },
+    {
+      "id": 11,
+      "name": "评估逻辑",
+      "file": "flaskProject/app/crypto/evaluate.py",
+      "description": "对加密数据执行多项式求值",
+      "status": "pending"
+    },
+    {
+      "id": 12,
+      "name": "基础密码工具 (SM3)",
+      "file": "flaskProject/app/crypto/SM3.py",
+      "description": "SM3哈希算法 - 流程完整，存在待修复问题",
+      "status": "reviewed",
+      "issues": [
+        "Fill函数第5行硬编码bin(12345)，未使用实际输入text",
+        "sol_sm3返回十进制整数，应返回64位十六进制字符串",
+        "类型转换路径绕(int→str→int→hex→bin)，建议统一内部用int",
+        "Iteration中外部传入的w参数被覆盖，sol_sm3的Expand(m)调用多余",
+        "Or/And使用|/&而非or/and"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "主入口",
+      "file": "flaskProject/manage.py",
+      "description": "创建app + 注册全部路由",
+      "status": "pending"
+    }
+  ]
+}
