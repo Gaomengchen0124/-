@@ -7,8 +7,9 @@
 [完成] 2026-06-02 - 同态加密模块 enc() 重写 — 对应 PDF FH-HDEM.Enc: CRT编码加密公式, 输出(cs, C_Ni, C_ri)
 [完成] 2026-06-02 - 清理 MUSOC 参考代码残留 — 删除 hash0/hash1/f/f_/MUSOC别名/MD5/pp2/pk_f_ser 等
 [完成] 2026-06-02 - homomorphic_analysis.md 错误生成文件已删除
-[待实施] FH-HDEM.ProbGen — 函数系数/指数的概率编码
-[待实施] FH-HDEM.SecShare — 系数加密与秘密共享
+[完成] 2026-06-04 - 同态加密模块 ProbGen() 实现 — 对应 PDF FH-HDEM.ProbGen: 指数盲化(β=α+A·p0), CRT分片, 门限共享(ϕ子集+CRT重构N_ϕ), 验证参数d*
+[完成] 2026-06-04 - 同态加密模块 SecShare() 实现 — 对应 PDF FH-HDEM.SecShare: 系数CRT加密(C_a), 指数/度数CRT分片(C_alpha/C_deg), 噪声封装(C_r/C_N)
+[待实施] FH-HDEM.Eval — 边缘节点同态求值
 [待实施] FH-HDEM.Eval — 边缘节点同态求值
 [待实施] FH-HDEM.Dec — 接收方解密
 [待实施] PKE/TPKE 具体方案选定与实现

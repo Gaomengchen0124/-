@@ -92,10 +92,14 @@ class Homo:
                     base_bits + idx * Homo.lam + Homo.lam * (Homo.t + 1))
             Homo.d.sort()
 
-        # 边缘节点基本密钥
+        # 边缘节点完整密钥（每个节点独立调用 KeyGen）
         Homo.EN = list(range(n_prime))
-        Homo.pbk = [number.getPrime(Homo.lam * 2) for _ in range(n_prime)]
-        Homo.pvk = [number.getPrime(Homo.lam) for _ in range(n_prime)]
+        Homo.pbk = []
+        Homo.pvk = []
+        for _ in range(n_prime):
+            pbk_i, pvk_i = Homo.PKE_KeyGen()
+            Homo.pbk.append(pbk_i)
+            Homo.pvk.append(pvk_i)
 
         # 接收方密钥
         Homo.pbk_R = number.getPrime(Homo.lam * 2)
@@ -184,3 +188,242 @@ class Homo:
         C_ri = r_i
 
         return cs, C_Ni, C_ri
+
+    # ---- FH-HDEM.ProbGen ----
+    # 多项式指数的概率编码/盲化，生成服务器验证参数 d*
+    # 输入: a_list=[a_1,...,a_K] 系数, alpha_matrix=[[α_{i,j}]] 指数矩阵
+    # 输出: (CSER, d_star)
+    @staticmethod
+    def ProbGen(a_list, alpha_matrix):
+        import random
+        n = len(alpha_matrix)
+        K = len(a_list)
+        n_prime = len(Homo.EN)
+
+        if n_prime < Homo.t:
+            raise ValueError(f"边缘节点数 {n_prime} 小于门限值 {Homo.t}")
+
+        # 选择 g ← Z_{T_0}^*，T_0 取第一个边缘节点公钥
+        T0 = Homo.pbk[0]
+        g = number.getRandomInteger(T0.bit_length()) % T0
+        while g == 0 or number.GCD(g, T0) != 1:
+            g = number.getRandomInteger(T0.bit_length()) % T0
+
+        # 1) 指数盲化与 CRT 分片
+        g_matrix = []
+        beta_shares = []
+        n_list = [Homo.pvk[i][3] for i in range(n_prime)]
+
+        max_prod = 1
+        for idx in range(Homo.t):
+            max_prod *= n_list[idx]
+
+        for i in range(n):
+            g_row = []
+            beta_share_row = []
+            for j in range(K):
+                alpha = alpha_matrix[i][j]
+                g_row.append(Homo.fast_exp_mod(g, alpha, T0))
+
+                A = number.getRandomInteger(Homo.lam)
+                beta = alpha + A * Homo.p0
+                while beta >= max_prod:
+                    A = number.getRandomInteger(Homo.lam)
+                    beta = alpha + A * Homo.p0
+
+                shares = [beta % Homo.d[idx] for idx in range(n_prime)]
+                beta_share_row.append(shares)
+            g_matrix.append(g_row)
+            beta_shares.append(beta_share_row)
+
+        # 2) 门限子集 ϕ 与 y_{i'} 生成
+        phi = sorted(random.sample(range(n_prime), Homo.t))
+
+        D_phi = 1
+        for k in phi:
+            D_phi *= Homo.d[k]
+
+        max_y = D_phi // n_prime if n_prime > 0 else D_phi
+        y_list = []
+        for i in phi:
+            n_i = n_list[i]
+            B = number.getRandomInteger(Homo.lam)
+            y_i = n_i + B * Homo.d0
+            while y_i >= max_y:
+                B = number.getRandomInteger(Homo.lam)
+                y_i = n_i + B * Homo.d0
+            y_list.append(y_i)
+
+        # 3) 边缘节点解密 + CRT 重构得到 N_ϕ
+        y_k_primes = []
+        for k in phi:
+            y_k = 1
+            for idx_i in range(len(phi)):
+                y_ik = y_list[idx_i] % Homo.d[k]
+                y_k = (y_k * y_ik) % Homo.d[k]
+
+            D_phi_k = D_phi // Homo.d[k]
+            D_inv = number.inverse(D_phi_k % Homo.d[k], Homo.d[k])
+            y_k_prime = (y_k * D_phi_k * D_inv) % D_phi
+            y_k_primes.append(y_k_prime)
+
+        y = sum(y_k_primes) % D_phi
+        N_phi = y % Homo.d0
+
+        # 4) 生成编码 g_{i,j,i'} 与 g_ϕ
+        g_enc = []
+        for idx_i, i in enumerate(phi):
+            n_i = n_list[i]
+            N_phi_i = N_phi // n_i if n_i != 0 else 0
+            if N_phi_i == 0:
+                continue
+            try:
+                N_inv = number.inverse(N_phi_i % n_i, n_i)
+            except ValueError:
+                continue
+
+            g_ij_list = []
+            for ii in range(n):
+                for j in range(K):
+                    beta_share = beta_shares[ii][j][i]
+                    beta_prime = (beta_share * N_inv) % N_phi if N_phi > 0 else 0
+                    g_ij_i = Homo.fast_exp_mod(g, beta_prime, T0)
+                    g_ij_list.append(g_ij_i)
+            g_phi_val = Homo.fast_exp_mod(g, N_phi, T0)
+            g_enc.append({'i_prime': i, 'g_ij_list': g_ij_list, 'g_phi': g_phi_val})
+
+        # 5) 计算 G_{i,j} 并验证求 d*
+        G_matrix = []
+        for i_var in range(n):
+            G_row = []
+            for j in range(K):
+                G = 1
+                for enc in g_enc:
+                    idx = i_var * K + j
+                    if idx < len(enc['g_ij_list']):
+                        G = (G * enc['g_ij_list'][idx]) % T0
+                G_row.append(G)
+            G_matrix.append(G_row)
+
+        d_star = 0
+        try:
+            g_inv = number.inverse(g, T0)
+        except ValueError:
+            g_inv = 1
+
+        for d in range(Homo.t):
+            g_inv_d = Homo.fast_exp_mod(g_inv, d, T0)
+            match = True
+            for i_var in range(n):
+                for j in range(K):
+                    lhs = (G_matrix[i_var][j] * g_inv_d) % T0
+                    if lhs != g_matrix[i_var][j]:
+                        match = False
+                        break
+                if not match:
+                    break
+            if match:
+                d_star = d
+                break
+
+        CSER = {
+            'g_matrix': g_matrix,
+            'G_matrix': G_matrix,
+            'g_enc': g_enc,
+            'N_phi': N_phi,
+            'phi': phi,
+            'T': T0,
+            'g': g
+        }
+        return CSER, d_star
+
+    # ---- FH-HDEM.SecShare ----
+    # 系数加密与秘密共享：对多项式系数、指数、度数进行加密和 CRT 分片
+    # 输入: a_list=[a_1,...,a_K], alpha_matrix=[[α_{i,j}]], deg_list=[deg_1,...,deg_K]
+    # 输出: 加密分片字典 {C_a, C_N, C_r, C_alpha, C_deg, N_j_list, r_j_list}
+    @staticmethod
+    def SecShare(a_list, alpha_matrix, deg_list):
+        n = len(alpha_matrix)
+        K = len(a_list)
+        n_prime = len(Homo.EN)
+        d_list = Homo.d
+
+        # 1) 加密系数 a_j：为每个 a_j 生成独立密钥 (p_j,q_j,s_j) 并构造 CRT 密文
+        C_a = []
+        N_j_list = []
+        r_j_list = []
+
+        for j in range(K):
+            a_j = a_list[j]
+
+            p_j, _ = Homo._generate_safe_prime(Homo.lam)
+            q_j, _ = Homo._generate_safe_prime(Homo.lam)
+            while q_j == p_j:
+                q_j, _ = Homo._generate_safe_prime(Homo.lam)
+            s_j, _ = Homo._generate_safe_prime(Homo.lam)
+            while s_j == p_j or s_j == q_j:
+                s_j, _ = Homo._generate_safe_prime(Homo.lam)
+
+            N_j = p_j * q_j
+            T_j = p_j * q_j * s_j
+
+            k_j = number.getRandomInteger(2 * Homo.lam)
+            p_0j = number.getRandomInteger(2 * Homo.lam)
+            r_j = number.getRandomInteger(Homo.lam)
+            r_pj = number.getRandomInteger(Homo.lam)
+
+            a_jq = (a_j + k_j * p_0j) % q_j
+            a_jp = (a_j + k_j * p_0j) % p_j
+
+            p_inv = number.inverse(p_j, q_j)
+            q_inv = number.inverse(q_j, p_j)
+
+            c_aj = (r_j * (p_inv * p_j * a_jq + q_inv * q_j * a_jp) + r_pj * N_j) % T_j
+
+            C_a.append(c_aj)
+            N_j_list.append(N_j)
+            r_j_list.append(r_j)
+
+        # 2) 度数编码与 CRT 分片
+        #    deg'_j = deg_F - deg_j
+        #    deg''_j = deg'_j + A_j * d0
+        #    deg_{j,i'} = deg''_j mod d_{i'}
+        deg_F = Homo.deg_f
+        C_deg = {i: [] for i in range(n_prime)}
+
+        for j in range(K):
+            deg_j = deg_list[j]
+            deg_prime = deg_F - deg_j
+            A = number.getRandomInteger(Homo.lam)
+            deg_double_prime = deg_prime + A * Homo.d0
+            for i_prime in range(n_prime):
+                deg_share = deg_double_prime % d_list[i_prime]
+                C_deg[i_prime].append(deg_share)
+
+        # 3) 指数编码与 CRT 分片
+        #    α'_{i,j} = α_{i,j} + B_{i,j} * d0
+        #    α_{i,j,i'} = α'_{i,j} mod d_{i'}
+        C_alpha = {i: [] for i in range(n_prime)}
+
+        for i in range(n):
+            for j in range(K):
+                alpha = alpha_matrix[i][j]
+                B = number.getRandomInteger(Homo.lam)
+                alpha_prime = alpha + B * Homo.d0
+                for i_prime in range(n_prime):
+                    alpha_share = alpha_prime % d_list[i_prime]
+                    C_alpha[i_prime].append(alpha_share)
+
+        # 4) 封装 r_j 与 N_j（PKE/TPKE 方案待定，此处返回明文值作为占位）
+        C_r = {i: list(r_j_list) for i in range(n_prime)}
+        C_N = list(N_j_list)
+
+        return {
+            'C_a': C_a,
+            'C_N': C_N,
+            'C_r': C_r,
+            'C_alpha': C_alpha,
+            'C_deg': C_deg,
+            'N_j_list': N_j_list,
+            'r_j_list': r_j_list
+        }
